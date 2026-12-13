@@ -2,15 +2,14 @@
 
 import base64
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from urllib.parse import urlencode
 
 from scripts import redact_cloud_har as redactor
-
 
 CANARIES = [
     "CANARY_SECRET_TOKEN_998877",
@@ -329,6 +328,7 @@ class RedactCloudHarTests(unittest.TestCase):
             [sys.executable, "-I", str(Path(redactor.__file__).resolve())],
             input=har,
             capture_output=True,
+            check=False,
             timeout=5,
         )
         self.assertEqual(proc.returncode, 0)
@@ -542,6 +542,7 @@ class RedactCloudHarTests(unittest.TestCase):
             [sys.executable, "-I", str(Path(redactor.__file__).resolve())],
             input=raw,
             capture_output=True,
+            check=False,
             timeout=5,
         )
         self.assertEqual(proc.returncode, 0)
@@ -578,6 +579,7 @@ class RedactCloudHarTests(unittest.TestCase):
             proc = subprocess.run(
                 [sys.executable, "-I", str(Path(redactor.__file__).resolve()), str(har_path)],
                 capture_output=True,
+                check=False,
                 timeout=5,
             )
             self.assertEqual(proc.returncode, 0)
@@ -594,6 +596,7 @@ class RedactCloudHarTests(unittest.TestCase):
                 [sys.executable, "-I", str(Path(redactor.__file__).resolve())],
                 input=bad_input,
                 capture_output=True,
+                check=False,
                 timeout=5,
             )
             self.assertNotEqual(proc.returncode, 0)

@@ -1,9 +1,9 @@
 import io
 import json
-from pathlib import Path
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 from urllib.parse import urlencode
 
 from scripts import check_cloud as cloud
@@ -54,7 +54,7 @@ class CloudTests(unittest.TestCase):
         records = tr(fields) + fixture("GET", "/v2/api/features/light/2/apply?x=SYNTHETIC",
                                        headers=fields) + b"non-json-SYNTHETIC"
         proc = subprocess.run([sys.executable, "-I", str(Path(cloud.__file__).resolve())],
-                              input=records, capture_output=True, timeout=5)
+                              input=records, capture_output=True, timeout=5, check=False)
         self.assertEqual(proc.returncode, 1)
         self.assertEqual(proc.stderr, b"")
         self.assertEqual(json.loads(proc.stdout), {"B1.object": 1, "B2.light.read": 1, "invalid": 1})
