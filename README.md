@@ -29,6 +29,7 @@
 - [문제 해결](#문제-해결)
 - [개발](#개발)
 - [연구 문서](#연구-문서)
+- [기여자](#기여자)
 - [라이선스](#라이선스)
 
 ---
@@ -218,6 +219,17 @@ ruff check custom_components/bestin_cloud code/tests
 - [`research/FINDINGS.md`](research/FINDINGS.md): 앱 구조와 프로토콜 분석 종합 (확인과 추론을 구분해 표기)
 - [`research/docs/protocol/`](research/docs/protocol/): 요청·응답 구조
 - [`research/docs/analysis/`](research/docs/analysis/): 앱 정적 분석, 관찰 근거
+
+## 기여자
+
+이 프로젝트는 사용자 한 명과 AI 에이전트 셋이 역할을 나눠 협업해 만들었습니다.
+
+| 기여자 | 역할 |
+|---|---|
+| [ACOPS1206](https://github.com/ACOPS1206) | 프로젝트 오너. 방향 결정, 실환경 검증, 최종 승인 |
+| Gemini 4 Neon | APK 정적 분석, 기존 2.0 통합과의 정밀 대조 |
+| GPT 6.3 Astra | 네이티브 바이너리·프로토콜 분석, 검증 도구와 테스트 하네스 |
+| Opus 4.8 | Home Assistant 통합 구성요소 설계·구현, HA 테스트 |
 
 ## 감사의 말
 
