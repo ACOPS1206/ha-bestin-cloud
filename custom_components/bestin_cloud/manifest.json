@@ -1,0 +1,11 @@
+{
+  "domain": "bestin_cloud",
+  "name": "Bestin Cloud",
+  "codeowners": [],
+  "config_flow": true,
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

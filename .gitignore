@@ -1,0 +1,23 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# macOS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local captures, binaries, and backups (never commit)
+*.apk
+*.apks
+*.har
+*.pcap
+*.pcapng
+*.tar.gz
+*.zip
+decompiled/
+.bestin_cloud_backups/
